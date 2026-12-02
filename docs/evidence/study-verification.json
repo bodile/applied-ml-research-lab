@@ -8,7 +8,21 @@
     "offline_cached_install": "uv sync --locked --no-editable --offline",
     "make_check_passed_in_both": true,
     "tests_passed_per_checkout": 11,
-    "hosted_github_actions": "pending_authorized_remote"
+    "hosted_github_actions": {
+      "conclusion": "success",
+      "run_url": "https://github.com/bodile/applied-ml-research-lab/actions/runs/46908317083",
+      "commit": "93d7c7fef39f0c5662bb2d64e93e161f5522a5e8",
+      "runner": "ubuntu-24.04",
+      "offline_isolation": "Linux network namespace with a cleared process environment",
+      "tests_passed": 11,
+      "smoke_runs_completed": 2,
+      "repeat": {
+        "absolute_tolerance": 1e-08,
+        "maximum_absolute_delta": 0.0,
+        "numeric_values_compared": 1977
+      },
+      "byte_identical_rebuild": true
+    }
   },
   "smoke": {
     "fingerprints": {
