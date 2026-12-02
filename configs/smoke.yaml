@@ -1,0 +1,9 @@
+# The smoke profile inherits the scientific design and uses its first two study seeds.
+extends: study.yaml
+profile: smoke
+study_seeds: [2001, 2002]
+compute:
+  threads: 1
+  max_seconds: 100
+  max_pilot_fits: 36
+  max_study_fits: 72

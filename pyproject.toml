@@ -1,0 +1,57 @@
+[build-system]
+requires = ["uv_build==0.9.26"]
+build-backend = "uv_build"
+
+[project]
+name = "applied-ml-research-lab"
+version = "0.1.0"
+description = "Paired synthetic tabular classification experiments"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "matplotlib==3.10.8",
+  "numpy==2.2.6",
+  "pyyaml==6.0.3",
+  "scikit-learn==1.7.2",
+  "threadpoolctl==3.6.0",
+  "torch==2.9.1",
+]
+
+[project.scripts]
+aml-lab = "applied_ml_lab.cli:main"
+
+[dependency-groups]
+dev = ["pytest==8.4.2", "ruff==0.14.13"]
+
+[tool.uv]
+required-version = "==0.9.26"
+environments = [
+  "sys_platform == 'darwin' and platform_machine == 'arm64'",
+  "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+required-environments = [
+  "sys_platform == 'darwin' and platform_machine == 'arm64'",
+  "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+
+[tool.uv.build-backend]
+module-name = "applied_ml_lab"
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/applied_ml_lab/plots.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

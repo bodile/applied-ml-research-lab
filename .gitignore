@@ -1,0 +1,14 @@
+/artifacts/
+/.venv/
+/.uv-cache/
+/.mplconfig/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
