@@ -1,0 +1,38 @@
+name: Offline smoke
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.9.26"
+      - name: Install Python and locked dependencies
+        run: |
+          uv python install 3.12
+          uv sync --locked --no-editable
+      - name: Check and repeat smoke in an isolated network namespace
+        shell: bash
+        run: |
+          sudo -n unshare --net --setuid "$(id -u)" --setgid "$(id -g)" -- \
+            env -i HOME="$HOME" PATH="$PATH" bash -euo pipefail -c '
+              make check
+              make demo
+              cp artifacts/run-summary.json artifacts/first-smoke.json
+              first=$(python3 -c "import json; print(json.load(open(\"artifacts/first-smoke.json\"))[\"run_directory\"])")
+              make demo
+              uv run --offline --no-sync aml-lab validate artifacts
+              uv run --offline --no-sync aml-lab compare "artifacts/$first" artifacts
+              export MPLCONFIGDIR="$PWD/.mplconfig"
+              uv run --offline --no-sync aml-lab rebuild "artifacts/$first" --output artifacts/rebuilt
+              diff -r "artifacts/$first/report" artifacts/rebuilt
+            '
